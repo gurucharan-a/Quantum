@@ -1,0 +1,3 @@
+# Files not needed to build or serve the deployed site
+test/
+TRACE84.html
