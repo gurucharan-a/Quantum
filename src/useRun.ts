@@ -21,6 +21,7 @@ export const stages = [
   "Candidate",
 ];
 export function useRun(page: string) {
+  const [message, setMessage] = useState("CAT");
   const [config, setConfig] = useState({ ...defaults }),
     [result, setResult] = useState<Result | null>(null);
   const [step, setStep] = useState(-1),
@@ -49,7 +50,7 @@ export function useRun(page: string) {
     restart();
     setConfig({ ...config, ...changes });
   }
-  function run(settings = config, instant = false, compare = false) {
+  function run(settings = config, instant = false, compare = true) {
     const r = simulate({ ...settings, seed: settings.seed.trim() || fresh() });
     setConfig(settings);
     setResult(r);
@@ -128,6 +129,8 @@ export function useRun(page: string) {
             : 1;
   return {
     config,
+    message,
+    setMessage,
     result,
     step,
     fraction,

@@ -1876,3 +1876,252 @@ summary {
     top: calc(50% + 92px);
   }
 }
+
+.guide {
+  padding: 17px 21px;
+  border: 1px solid #275349;
+  background: #0e211f;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.guide > div {
+  flex: 1;
+  min-width: min(280px, 100%);
+}
+.guide p {
+  font-size: 14px;
+  margin-top: 4px;
+}
+.guide b {
+  color: var(--mint);
+}
+.story {
+  scroll-margin-top: 14px;
+  padding: clamp(16px, 3vw, 42px);
+}
+.story h2 {
+  margin-top: 14px;
+  font-size: clamp(22px, 2.1vw, 33px);
+}
+.story > h3 {
+  border-top: 1px solid var(--border);
+  padding-top: 26px;
+  margin-top: 28px;
+  font-size: 21px;
+}
+.story p {
+  max-width: 90ch;
+  font-size: 15px;
+}
+.story .numbers,
+.msgPair {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+.numbers > div,
+.msgPair > div,
+.strings,
+.bitmap {
+  background: #0a1217;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-width: 0;
+}
+.numbers code {
+  display: block;
+  font-size: 24px;
+  margin-top: 8px;
+  color: var(--mint);
+}
+.strings,
+.bitmap {
+  margin-top: 18px;
+}
+.strings h3 {
+  flex-wrap: wrap;
+}
+.bitline {
+  display: grid;
+  grid-template-columns: 55px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.bitline > b {
+  color: var(--alice);
+}
+.bitline:nth-child(3) > b {
+  color: var(--bob);
+}
+.bitline:nth-child(4) > b {
+  color: var(--eve);
+}
+.bitline code {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.bitline code span {
+  width: 1em;
+  text-align: center;
+}
+.bitline code span:nth-child(8n) {
+  margin-right: 7px;
+}
+.oldbit {
+  color: #85919b;
+  opacity: 0.75;
+  text-decoration: line-through;
+}
+.testbit {
+  text-decoration: underline;
+  color: #c4b0ff;
+}
+.badbit {
+  color: #ffc18d !important;
+  background: #472817;
+  box-shadow: inset 0 0 0 1px #d58d54;
+  border-radius: 3px;
+}
+.maproll {
+  overflow: auto;
+  display: flex;
+  margin: 16px 0;
+  gap: 4px;
+}
+.maproll > div,
+.maproll button {
+  display: grid;
+  grid-template-rows: repeat(7, 29px);
+  gap: 2px;
+  align-items: center;
+  padding: 6px 5px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.maproll .labels {
+  position: sticky;
+  left: 0;
+  background: #0a1217;
+  color: var(--muted);
+  font-size: 13px;
+  z-index: 1;
+}
+.maproll button {
+  flex: 1;
+  font: 14px var(--mono);
+  border-radius: 7px;
+  background: #131e24;
+  min-width: 51px;
+}
+.maproll button[aria-pressed="true"] {
+  border-color: var(--mint);
+  background: #17302d;
+}
+.maproll .Keep span:last-child,
+.reason strong {
+  color: var(--mint);
+}
+.maproll .Drop {
+  color: #99a8ae;
+}
+.maproll .Test span:last-child {
+  color: #c7b4ff;
+}
+.msgLabel {
+  display: grid;
+  gap: 9px;
+  margin: 20px 0;
+  max-width: 440px;
+}
+.msgLabel input {
+  font: 20px var(--mono);
+  padding: 14px;
+  background: #070e13;
+  border: 1px solid #406355;
+  border-radius: 8px;
+  width: 100%;
+}
+.msgPair {
+  grid-template-columns: repeat(2, 1fr);
+}
+.msgPair output {
+  display: block;
+  font-size: 26px;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  justify-self: start;
+  max-width: 100%;
+}
+.msgPair strong {
+  display: block;
+  font-size: 14px;
+  margin-top: 12px;
+}
+.story details {
+  margin-top: 20px;
+}
+@media (max-width: 1040px) {
+  .story .numbers {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 650px) {
+  .story .numbers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .msgPair {
+    grid-template-columns: 1fr;
+  }
+  .numbers > div,
+  .strings,
+  .bitmap {
+    padding: 12px;
+  }
+  .bitline {
+    grid-template-columns: 40px 1fr;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .bitline code {
+    font-size: 13px;
+  }
+  .bitline .sub {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .story p {
+    font-size: 14px;
+  }
+  .story .secondary {
+    font-size: 13px;
+  }
+  .story small {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .story .numbers small {
+    letter-spacing: 0.2px;
+  }
+}
+
+.jump {
+  margin-top: 14px;
+  gap: 8px 24px;
+}
+.jump .sub {
+  color: var(--mint);
+}
+.story h3,
+.bitmap {
+  scroll-margin-top: 15px;
+}
+.msgPair strong {
+  display: block;
+  margin-top: 16px;
+}

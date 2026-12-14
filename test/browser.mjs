@@ -115,9 +115,7 @@ try {
     await page.getByLabel("Simulation speed").selectOption("4");
     await el(".settings .primary").click();
     await button("Pause").waitFor();
-    await page
-      .getByText("Candidate strings", { exact: true })
-      .waitFor({ timeout: 17000 });
+    await page.locator(".story .strings").last().waitFor({ timeout: 17000 });
     await page.getByLabel("Simulation speed").selectOption("1");
     assert.equal(await el(".trace tbody tr").count(), 64);
     await click("Copy");
@@ -154,6 +152,22 @@ try {
     await click("Reset camera");
     await el('.transport [aria-label="Replay"]').click();
     await click("Skip to results");
+    await click("Try guided example");
+    assert.deepEqual(await el(".msgPair output").allTextContents(), [
+      "CAT",
+      "CAP",
+    ]);
+    await click("Same photons · Turn Eve on");
+    assert.match(await txt(".story h2"), /1 place/);
+    await click("Next positions");
+    await click("Explain photon 22");
+    await click("Previous positions");
+    await page.getByLabel("Alice’s message").fill("HI");
+    assert.deepEqual(await el(".msgPair output").allTextContents(), [
+      "HI",
+      "HI",
+    ]);
+    await el(".story summary").click();
     console.log("Lab, playback, trace, filters, export and copy passed");
     await nav("analysis");
     await click("Compare runs");

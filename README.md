@@ -8,6 +8,14 @@ An interactive BB84 lab for Quantum-Learn-A-Thon 2026, Track 03.
 
 Extract the archive and double-click **TRACE84.html** in a modern browser. The single-file player includes its fonts, scripts and styles. It does not require an installer, a network connection or a development server. Chrome and Edge are good choices. If an institution blocks scripts in local files, use the local server below.
 
+## First visit
+
+Open **BB84 Laboratory** and choose **Try guided example**. This starts a fresh demonstration with seed LIGHT-102. Alice sends 64 randomly encoded bits. Bob uses the same basis at 30 positions, and 6 of those bits become public tests. The 24 remaining bits are enough for three printable ASCII characters.
+
+Select any column under **Which photons made the key?** for a specific explanation. Use **Same photons** to switch Eve on. The trial reuses the same inputs, receiver bases and sample. The highlighted differences are calculated from the actual measurements. In this selected example, Eve changes two test bits and one remaining bit. One changed bit turns CAT into CAP. In another run, an attack can be missed or leave the message intact.
+
+**Decode message** jumps to a paired preview. Change the text to HI to see why a mismatch after the first 16 bits leaves a two-letter message untouched. Expand the letter table to trace the XOR operation. This preview deliberately demonstrates using unverified keys even after an abort. In reality an aborted key must be discarded. BB84 shares key material and the message step is a separate illustration.
+
 ## A short demo
 
 1. In **Discover**, switch Eve on. Watch the incoming photon reach the measurement apparatus and the orange replacement continue to Bob. This introduction deliberately illustrates a wrong-basis interception.
@@ -55,6 +63,7 @@ Run `npm run test:browser` after building to exercise the offline player using P
 - `src/useRun.ts` controls the timeline, replay and paired experiments.
 - `src/Scene.tsx`, `src/sceneTypes.ts` and `src/optics.ts` implement the lazy Three.js renderer, camera controls and Canvas fallback.
 - `src/Lab.tsx` contains the laboratory, trace, candidate strings and analysis.
+- `src/Story.tsx` and `src/message.ts` present the bit map, key comparisons and the separate XOR message experiment.
 - `src/Education.tsx` contains the explorer, guide, glossary and challenge.
 - `test/` contains deterministic engine tests and production browser checks.
 - `build.mjs`, `serve.mjs`, `package.json`, `package-lock.json` and `tsconfig.json` support development and reproducible builds.

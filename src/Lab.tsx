@@ -324,12 +324,10 @@ const Trace = memo(function Trace({
                             className="sub"
                             onClick={() => {
                               inspect(id);
-                              document
-                                .querySelector(".lab")
-                                ?.scrollIntoView({
-                                  block: "center",
-                                  behavior: reduced() ? "instant" : "smooth",
-                                });
+                              document.querySelector(".lab")?.scrollIntoView({
+                                block: "center",
+                                behavior: reduced() ? "instant" : "smooth",
+                              });
                             }}
                           >
                             View path <ArrowRight />
@@ -511,7 +509,7 @@ function Timeline({ run: r }: { run: Run }) {
               "The sifted key retains only the positions prepared and measured in the same basis.",
               "Randomly selected test bits are publicly compared, then removed.",
               "Abort if the observed QBER exceeds the selected threshold.",
-              "Only undisclosed sifted positions remain. Compare both candidate strings below.",
+              "Only undisclosed sifted positions remain. Compare both remaining keys in the results.",
             ][step]
           : "Run BB84 to follow one photon through the batch. Use the timeline to pause at any available stage."}
       </p>
@@ -552,6 +550,8 @@ function Timeline({ run: r }: { run: Run }) {
     </section>
   );
 }
+import { Story } from "./Story";
+import { defaults } from "./useRun";
 export function Laboratory({ run: r }: { run: Run }) {
   const { p, result, step, running } = r;
   const finished = step === 7 && !r.revisit;
@@ -568,6 +568,42 @@ export function Laboratory({ run: r }: { run: Run }) {
         <a className="secondary" href="#analysis">
           Security analysis <ArrowRight />
         </a>
+      </div>
+      <div className="guide row">
+        <div>
+          <b>First time? Try sending “CAT”.</b>
+          <p>
+            Follow Alice’s bits, see which ones Bob keeps, then compare the same
+            message with and without Eve.
+          </p>
+        </div>
+        <button
+          className="primary"
+          onClick={() => {
+            r.setMessage("CAT");
+            r.run({ ...defaults, seed: "LIGHT-102" }, true, true);
+            requestAnimationFrame(() =>
+              document
+                .getElementById("story")
+                ?.scrollIntoView({ block: "start" }),
+            );
+          }}
+        >
+          Try guided example <ArrowRight />
+        </button>
+        {result && (
+          <button
+            className="sub"
+            onClick={() => {
+              r.jump(7);
+              requestAnimationFrame(() =>
+                document.getElementById("story")?.scrollIntoView(),
+              );
+            }}
+          >
+            See my results ↓
+          </button>
+        )}
       </div>
       <div className="labGrid">
         <Settings run={r} />
@@ -743,16 +779,17 @@ export function Laboratory({ run: r }: { run: Run }) {
           </>
         )}
       </div>
+      {result && step === 7 && <Story result={result} run={r} />}
       <Timeline run={r} />
       {result && (
         <>
-          {step >= 4 && (
+          {step >= 4 && step < 7 && (
             <div className={"cols " + (step === 4 ? "single" : "")}>
               <Keys result={result} />
               {step >= 5 && <Gauge result={result} decision={step >= 6} />}
             </div>
           )}
-          {step >= 7 && <Keys result={result} final />}
+          {step >= 7 && <Gauge result={result} />}
           <Trace
             key={result.settings.seed}
             r={result}
@@ -820,7 +857,7 @@ export function Analysis({ run: r }: { run: Run }) {
     r.run(
       { ...c, ...changes, seed: r.result?.settings.seed ?? c.seed },
       true,
-      !!r.pair,
+      true,
     );
   const metrics = result && {
     "Photons sent": result.rows.length,
@@ -876,7 +913,15 @@ export function Analysis({ run: r }: { run: Run }) {
         </button>
         <button
           className="secondary"
-          onClick={() => (result ? r.compare() : r.run(c, true, true))}
+          onClick={() => {
+            if (result) r.compare();
+            else r.run(c, true, true);
+            requestAnimationFrame(() =>
+              document
+                .querySelector(".comparison")
+                ?.scrollIntoView({ block: "center" }),
+            );
+          }}
         >
           <GitCompareArrows />
           Compare runs
@@ -930,7 +975,7 @@ export function Analysis({ run: r }: { run: Run }) {
               adjustable for teaching and has no universal security guarantee.
             </p>
           </section>
-          <Keys result={result} final />
+          <Story result={result} run={r} />
         </>
       )}
     </main>
